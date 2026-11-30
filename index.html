@@ -195,7 +195,7 @@
                 <div class="mt-5 mb-2.5 flex justify-center">
                     <div class="relative w-32 h-32 rounded-full bg-white p-1.5 border-4 border-white halo-glow animate-float flex items-center justify-center shadow-lg">
                         <img id="hero-jesus-photo"
-                             src="images (4)_2.jpg"
+                             src="p33_jesusfilm_0514.jpg"
                              alt="예수님 생일 파티 사진"
                              class="w-full h-full object-cover object-top rounded-full bg-rose-100">
                         <!-- Speech Bubble: "올꺼지?" -->
@@ -520,82 +520,78 @@
         // ==========================================
         // 1. STATE & CONSTANTS
         // ==========================================
-        const DEFAULT_PHOTO = 'images (4)_2.jpg';
-        const FALLBACK_PHOTO = 'images (4).jpg';
+        const DEFAULT_PHOTO = 'p33_jesusfilm_0514.jpg';
+        const FALLBACK_PHOTO = 'images (4)_2.jpg';
+        const STORAGE_KEY = 'hbd1225_event_settings_v1';
 
         const state = {
             time: '12월 25일(금) 오후 2시',
             place: '교회 본관 3층 청년부실',
             note: '청년부 지체 누구나! 참석 후 이름을 입력하면 팀이 자동 배정됩니다.',
             creatorPin: '1225',
+            photoSrc: DEFAULT_PHOTO,
             dodgeCount: 0,
             acceptScale: 1,
-            photoSrc: DEFAULT_PHOTO,
-            roster: [],
             user: null,
-            isInitialSnapshot: true,
-            knownIds: new Set()
+            roster: [],
+            knownIds: new Set(),
+            isInitialSnapshot: true
         };
-
-        const dodgeMessages = [
-            "어라? 예수님 생일인데 거절 버튼이 도망가네요! 😜",
-            "주님 오신 날 안 오면 섭섭해요~ 다시 눌러보세요! 🎂",
-            "버튼이 은혜받고 도망갔습니다 🏃‍♂️💨",
-            "성탄절 오후엔 역시 교회 청년부 모임이죠! ⛪",
-            "거절하기는 불가! 오른쪽/위쪽 참석 버튼을 눌러주세요 ✨",
-            "도망가는 거절 버튼 잡기 실패! 그냥 참석 누르시죠? 😎"
-        ];
 
         const TEAMS = {
             A: {
                 code: 'A팀',
                 name: '임마누엘팀',
-                verse: '"하나님이 우리와 함께 계시다! (마 1:23)"',
                 icon: '🕊️',
-                cardClass: 'bg-gradient-to-br from-sky-50 to-blue-100 border-blue-300 text-blue-950',
-                badgeClass: 'bg-blue-600 text-white',
-                headerGradient: 'from-blue-600 via-indigo-500 to-rose-500',
-                pillClass: 'bg-blue-50 text-blue-700 border-blue-200'
+                verse: '"하나님이 우리와 함께 계시다! (마 1:23)"',
+                headerGradient: 'from-sky-500 to-blue-600',
+                cardClass: 'bg-blue-50/90 border-blue-200 text-blue-900',
+                badgeClass: 'bg-blue-600 text-white'
             },
             B: {
                 code: 'B팀',
                 name: '할렐루야팀',
-                verse: '"여호와를 찬양하라! 기쁨이 넘치는 팀 (시 150:6)"',
                 icon: '🎺',
-                cardClass: 'bg-gradient-to-br from-amber-50 to-orange-100 border-amber-300 text-amber-950',
-                badgeClass: 'bg-amber-500 text-white',
-                headerGradient: 'from-amber-500 via-orange-500 to-rose-500',
-                pillClass: 'bg-amber-50 text-amber-800 border-amber-200'
+                verse: '"주님을 찬양하라! 기쁨과 감사로! (시 150:6)"',
+                headerGradient: 'from-amber-500 to-rose-500',
+                cardClass: 'bg-amber-50/90 border-amber-200 text-amber-950',
+                badgeClass: 'bg-amber-500 text-white'
             }
         };
 
+        const dodgeMessages = [
+            '어라? 예수님 생일인데 거절 버튼이 도망가네요! 😜',
+            '예수님 생일 파티인데 진짜 안 올 거야? 🥺',
+            '버튼이 은혜받고 도망갔습니다 🏃‍♂️💨',
+            '거절 기능은 성탄절 휴무입니다 🎄✨',
+            '포기하고 참석할게요 버튼을 눌러주세요! 🎂'
+        ];
+
         // ==========================================
-        // 2. CLOUD REAL-TIME SYNC & LIVE NOTIFICATIONS
+        // 2. CLOUD REAL-TIME SYNC & LIVE ALERTS
         // ==========================================
         let db = null;
         let auth = null;
         let currentUser = null;
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'hbd1225-party';
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'hbd-1225-party';
 
-        // Gentle chime sound using Web Audio API when someone joins
         function playNotificationChime() {
             try {
                 const AudioCtx = window.AudioContext || window.webkitAudioContext;
                 if (!AudioCtx) return;
                 const ctx = new AudioCtx();
                 const now = ctx.currentTime;
-
-                [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
+                [587.33, 880].forEach((freq, idx) => {
                     const osc = ctx.createOscillator();
                     const gain = ctx.createGain();
                     osc.type = 'sine';
-                    osc.frequency.setValueAtTime(freq, now + idx * 0.09);
-                    gain.gain.setValueAtTime(0.08, now + idx * 0.09);
-                    gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.09 + 0.45);
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+                    gain.gain.setValueAtTime(0.06, now + idx * 0.11);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.35);
                     osc.connect(gain);
                     gain.connect(ctx.destination);
-                    osc.start(now + idx * 0.09);
-                    osc.stop(now + idx * 0.09 + 0.45);
+                    osc.start(now + idx * 0.11);
+                    osc.stop(now + idx * 0.11 + 0.36);
                 });
             } catch (e) {}
         }
@@ -649,6 +645,7 @@
                         if (data.creatorPin) state.creatorPin = data.creatorPin;
                         if (data.photoSrc) applyPhotoEverywhere(data.photoSrc);
                         updateEventDisplay();
+                        saveEventToLocalStorage();
                     }
                 }, (err) => console.error('Settings sync error:', err));
 
@@ -660,7 +657,6 @@
                         list.push({ id: docSnap.id, ...docSnap.data() });
                     });
 
-                    // Sort in memory by createdAt
                     list.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
 
                     if (state.isInitialSnapshot) {
@@ -671,7 +667,6 @@
                             if (change.type === 'added' && !state.knownIds.has(change.doc.id)) {
                                 state.knownIds.add(change.doc.id);
                                 const data = change.doc.data();
-                                // Show live alert banner across all connected devices
                                 showLiveJoinAlert(data.maskedName, data.team);
                             }
                         });
@@ -681,7 +676,7 @@
                     renderLiveRosterUI();
                 }, (err) => console.error('Attendees sync error:', err));
             } catch (e) {
-                console.error('Cloud init fallback to memory:', e);
+                console.error('Cloud init fallback to local/memory:', e);
             }
         }
 
@@ -716,7 +711,6 @@
             if (!container) return;
             container.innerHTML = '';
 
-            // 6 compact floating photo stickers positioned near outer edges so text stays readable
             const photoConfigs = [
                 { top: '2.5%', left: '2.5%', width: 54, height: 68, rotStart: -12, rotMid: -4, rotEnd: 6, dur: 5.5, delay: 0, driftX: 8, driftY: -10 },
                 { top: '3%', right: '3.5%', width: 56, height: 70, rotStart: 10, rotMid: 2, rotEnd: -8, dur: 6.2, delay: 0.7, driftX: -8, driftY: 9 },
@@ -857,9 +851,23 @@
         }
 
         // ==========================================
-        // 5. URL & DISPLAY SYNC
+        // 5. URL, STORAGE & DISPLAY SYNC
         // ==========================================
         function loadEventSettings() {
+            // 1) Load persisted settings from browser storage first
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (parsed.time) state.time = parsed.time;
+                    if (parsed.place) state.place = parsed.place;
+                    if (parsed.note) state.note = parsed.note;
+                    if (parsed.creatorPin) state.creatorPin = parsed.creatorPin;
+                    if (parsed.photoSrc) state.photoSrc = parsed.photoSrc;
+                }
+            } catch (e) {}
+
+            // 2) Override with URL query parameters if shared link is opened
             try {
                 const params = new URLSearchParams(window.location.search);
                 if (params.get('t')) state.time = params.get('t');
@@ -869,6 +877,18 @@
 
             updateEventDisplay();
             applyPhotoEverywhere(state.photoSrc);
+        }
+
+        function saveEventToLocalStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    time: state.time,
+                    place: state.place,
+                    note: state.note,
+                    creatorPin: state.creatorPin,
+                    photoSrc: state.photoSrc
+                }));
+            } catch (e) {}
         }
 
         function updateEventDisplay() {
@@ -1215,6 +1235,7 @@
             }
 
             updateEventDisplay();
+            saveEventToLocalStorage();
 
             if (db && currentUser) {
                 try {
@@ -1229,15 +1250,18 @@
                 } catch (e) {}
             }
 
+            const newUrl = buildShareableURL();
             try {
                 if (!window.location.href.startsWith('blob:')) {
-                    const newUrl = buildShareableURL();
                     window.history.replaceState({}, '', newUrl);
                 }
             } catch (e) {}
 
+            // Automatically copy the updated URL so the creator can share the persistent link immediately
+            copyTextToClipboard(newUrl);
+
             closeSettingsModal();
-            showToast('✅ 제작자 설정이 저장되어 모든 기기에 반영되었습니다!');
+            showToast('✅ 설정 저장 완료! 수정된 공유 링크가 자동 복사되었습니다.');
         });
 
         document.getElementById('btn-clear-roster').addEventListener('click', async () => {
