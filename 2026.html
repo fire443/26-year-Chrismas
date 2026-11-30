@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>✨ HBD 1225! 2026 예수님 생일 파티 특별 초대장</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Google Fonts: Noto Sans KR & Jua -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'sans-serif'],
+                        playful: ['"Jua"', 'sans-serif'],
+                    },
+                    colors: {
+                        hbdCoral: '#FF5A6E',
+                        hbdPeach: '#FFB085',
+                        hbdGold: '#F59E0B',
+                        hbdCream: '#FFFDF9',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Warm Coral-Pink / Peach / Gold Birthday Party Gradient */
+        body {
+            background: linear-gradient(155deg, #FDE68A 0%, #FDBA74 36%, #FDA4AF 74%, #FB7185 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            touch-action: manipulation;
+            word-break: keep-all;
+            overflow-wrap: break-word;
+        }
+
+        /* Sparkling Stars & Hearts Canvas */
+        #sparkle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Floating User Photo Cards Layer */
+        #floating-photos-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 25;
+            overflow: hidden;
+        }
+
+        .floating-photo-card {
+            position: absolute;
+            border-radius: 14px;
+            border: 2.5px solid rgba(255, 255, 255, 0.98);
+            box-shadow: 0 8px 20px rgba(225, 29, 72, 0.28);
+            overflow: visible;
+            background-color: #FFF1F2;
+            animation: floatPhotoDrift var(--dur, 6s) ease-in-out infinite alternate;
+            animation-delay: var(--delay, 0s);
+        }
+
+        .floating-speech-bubble {
+            position: absolute;
+            top: -12px;
+            right: -14px;
+            background: #FFFFFF;
+            color: #E11D48;
+            font-family: 'Jua', sans-serif;
+            font-size: 10px;
+            line-height: 1;
+            padding: 3px 7px;
+            border-radius: 9999px;
+            border: 1.5px solid #FDA4AF;
+            box-shadow: 0 3px 8px rgba(225, 29, 72, 0.22);
+            white-space: nowrap;
+            transform: rotate(8deg);
+            z-index: 5;
+        }
+
+        .floating-speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 10px;
+            width: 7px;
+            height: 7px;
+            background: #FFFFFF;
+            border-right: 2px solid #FDA4AF;
+            border-bottom: 2px solid #FDA4AF;
+            transform: rotate(45deg);
+        }
+
+        @keyframes floatPhotoDrift {
+            0% {
+                transform: translate3d(0, 0, 0) rotate(var(--rot-start, -8deg)) scale(1);
+            }
+            50% {
+                transform: translate3d(var(--drift-x, 12px), var(--drift-y, -18px), 0) rotate(var(--rot-mid, 4deg)) scale(1.04);
+            }
+            100% {
+                transform: translate3d(calc(var(--drift-x, 12px) * -0.6), calc(var(--drift-y, -18px) * 1.3), 0) rotate(var(--rot-end, 10deg)) scale(0.98);
+            }
+        }
+
+        .poster-title-shadow {
+            text-shadow: 0 3px 12px rgba(225, 29, 72, 0.35), 0 1px 2px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Ticket Perforation Effect */
+        .ticket-divider {
+            position: relative;
+            border-top: 2px dashed #FECDD3;
+        }
+        .ticket-divider::before,
+        .ticket-divider::after {
+            content: '';
+            position: absolute;
+            top: -13px;
+            width: 24px;
+            height: 24px;
+            background-color: #FDA4AF;
+            border-radius: 50%;
+        }
+        .ticket-divider::before { left: -28px; }
+        .ticket-divider::after { right: -28px; }
+
+        /* Smooth Runaway Button Transition */
+        #btn-decline {
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        #btn-accept {
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(2deg); }
+        }
+        .animate-float {
+            animation: floatSlow 3.2s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(251, 191, 36, 0.55); }
+            50% { box-shadow: 0 0 34px rgba(244, 63, 94, 0.75); }
+        }
+        .halo-glow {
+            animation: pulseGlow 2.8s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4 sm:p-6 relative text-gray-800">
+
+    <!-- Sparkles & Floating Hearts Canvas -->
+    <canvas id="sparkle-canvas"></canvas>
+
+    <!-- Floating User Photo Stickers Across Screen -->
+    <div id="floating-photos-layer" aria-hidden="true"></div>
+
+    <!-- Main Container -->
+    <main class="relative z-10 w-full max-w-md mx-auto">
+        
+        <!-- =========================================================
+             STEP 1: JESUS BIRTHDAY PARTY INVITATION CARD
+        ========================================================= -->
+        <section id="view-invitation" class="bg-hbdCream/95 backdrop-blur-md rounded-3xl shadow-2xl overflow-hidden border-4 border-white transition-all duration-500">
+            
+            <!-- Top HBD 1225 Header -->
+            <div class="bg-gradient-to-br from-amber-200 via-rose-200 to-rose-400 p-6 text-center relative overflow-hidden">
+                <span class="absolute top-3 left-4 bg-white/90 text-rose-600 font-black text-[11px] px-2.5 py-0.5 rounded-full shadow-xs border border-rose-200 whitespace-nowrap">
+                    HBD 1225 🎂
+                </span>
+                <span class="absolute top-3 right-4 text-white font-black text-xs tracking-wider drop-shadow-xs whitespace-nowrap">
+                    MERRY CHRISTMAS ✨
+                </span>
+
+                <!-- Real Uploaded Photo Circular Badge -->
+                <div class="mt-5 mb-2.5 flex justify-center">
+                    <div class="relative w-32 h-32 rounded-full bg-white p-1.5 border-4 border-white halo-glow animate-float flex items-center justify-center shadow-lg">
+                        <img id="hero-jesus-photo"
+                             src="images (4)_2.jpg"
+                             alt="예수님 생일 파티 사진"
+                             class="w-full h-full object-cover object-top rounded-full bg-rose-100">
+                        <!-- Speech Bubble: "올꺼지?" -->
+                        <div class="absolute -top-3 -right-14 bg-white text-rose-600 font-playful text-lg sm:text-xl px-4 py-1.5 rounded-2xl shadow-lg border-2 border-rose-300 whitespace-nowrap z-20 transform rotate-6">
+                            올꺼지?
+                            <span class="absolute -bottom-1.5 left-3 w-3 h-3 bg-white border-b-2 border-r-2 border-rose-300 transform rotate-45"></span>
+                        </div>
+                        <span class="absolute -bottom-1 -right-1 bg-amber-400 text-white text-sm w-8 h-8 rounded-full flex items-center justify-center shadow-md border-2 border-white">
+                            👑
+                        </span>
+                    </div>
+                </div>
+
+                <p class="font-playful text-rose-800 text-sm tracking-wide whitespace-nowrap">
+                    2026 성탄절 교회 청년부 모임
+                </p>
+                <h1 class="font-playful text-[28px] sm:text-4xl text-white poster-title-shadow leading-snug mt-0.5 break-keep">
+                    예수님 생일 파티<br>특별 초대장
+                </h1>
+            </div>
+
+            <!-- Invitation Details & Interactive Buttons -->
+            <div class="p-5 sm:p-7">
+                <div class="text-center mb-5">
+                    <p class="font-playful text-lg sm:text-xl text-rose-600 break-keep leading-snug">
+                        "예수님 오신 날, 다 같이 축하하러 올 사람?!"
+                    </p>
+                    <p class="text-xs sm:text-sm text-gray-500 mt-1.5 break-keep leading-relaxed">
+                        예수님 생일 파티에 오셔서 기쁨과 은혜,<br class="sm:hidden"> 푸짐한 선물까지 함께 나눠요 ✨
+                    </p>
+                </div>
+
+                <!-- Event Info Card (Strictly Prevent Single-Character Wrapping) -->
+                <div class="bg-gradient-to-br from-amber-50 to-rose-50 border border-rose-200/80 rounded-2xl p-4 sm:p-5 space-y-3.5 mb-6 shadow-xs">
+                    <div class="flex items-start gap-3">
+                        <span class="text-xl leading-none mt-0.5 shrink-0">📅</span>
+                        <div class="min-w-0 flex-1">
+                            <p class="text-xs font-bold text-rose-600 whitespace-nowrap">일시</p>
+                            <p id="display-time" class="font-bold text-gray-800 text-sm sm:text-base break-keep leading-snug mt-0.5">12월 25일(금) 오후 2시</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="text-xl leading-none mt-0.5 shrink-0">⛪</span>
+                        <div class="min-w-0 flex-1">
+                            <p class="text-xs font-bold text-rose-600 whitespace-nowrap">장소</p>
+                            <p id="display-place" class="font-bold text-gray-800 text-sm sm:text-base break-keep leading-snug mt-0.5">교회 본관 3층 청년부실</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="text-xl leading-none mt-0.5 shrink-0">🕊️</span>
+                        <div class="min-w-0 flex-1">
+                            <p class="text-xs font-bold text-rose-600 whitespace-nowrap">대상 및 안내</p>
+                            <p id="display-note" class="font-medium text-gray-700 text-sm break-keep leading-snug mt-0.5">청년부 지체 누구나! 참석 후 이름을 입력하면 팀이 자동 배정됩니다.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Playground Area for Buttons -->
+                <div id="button-arena" class="relative min-h-[145px] flex flex-col items-center justify-center gap-3 pt-1 pb-3">
+                    <!-- Accept Button -->
+                    <button id="btn-accept" type="button"
+                        class="w-full max-w-[270px] py-4 px-6 bg-gradient-to-r from-rose-500 via-pink-500 to-amber-500 hover:from-rose-600 hover:to-amber-600 text-white font-playful text-xl rounded-2xl shadow-lg shadow-rose-500/30 border-2 border-white flex items-center justify-center gap-2 cursor-pointer z-20 active:scale-95 whitespace-nowrap">
+                        <span>참석할게요!</span>
+                        <span class="text-2xl">🎂</span>
+                    </button>
+
+                    <!-- Runaway Decline Button -->
+                    <button id="btn-decline" type="button"
+                        class="py-2.5 px-5 bg-gray-100 hover:bg-gray-200 text-gray-600 font-bold text-sm rounded-xl shadow-xs border border-gray-200 cursor-pointer z-30 whitespace-nowrap">
+                        거절하기 😢
+                    </button>
+                </div>
+
+                <!-- Dodge Counter Hint -->
+                <p id="dodge-hint" class="text-center text-xs text-rose-600 font-bold min-h-[1.25rem] opacity-0 transition-opacity duration-300 break-keep">
+                    어라? 예수님 생일인데 거절 버튼이 도망가네요! 😜
+                </p>
+            </div>
+
+            <!-- Footer Organizer Trigger -->
+            <div class="bg-rose-50/80 px-5 py-3 flex items-center justify-between gap-2 border-t border-rose-100 text-xs text-gray-500">
+                <span class="font-medium text-rose-800/70 whitespace-nowrap">✨ HBD 1225 청년부</span>
+                <button id="btn-open-settings" type="button" class="flex items-center gap-1 text-rose-700 hover:text-rose-900 font-bold py-1.5 px-3 rounded-lg bg-white/90 hover:bg-white shadow-2xs transition cursor-pointer whitespace-nowrap shrink-0">
+                    <span>⚙️ 일정/장소 수정</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             STEP 2: NAME INPUT SCREEN (Before Team Reveal)
+        ========================================================= -->
+        <section id="view-name-input" class="hidden bg-hbdCream/95 backdrop-blur-md rounded-3xl shadow-2xl overflow-hidden border-4 border-white transition-all duration-500">
+            <div class="bg-gradient-to-r from-amber-300 via-rose-300 to-pink-400 p-6 text-center">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-white/95 text-3xl shadow-md mb-2 animate-bounce">
+                    ✍️
+                </div>
+                <h2 class="font-playful text-2xl sm:text-3xl text-white poster-title-shadow break-keep">
+                    생일 파티 방명록 작성
+                </h2>
+                <p class="text-xs sm:text-sm text-rose-950 font-medium mt-1 break-keep">
+                    성함을 입력하시면 파티 팀이 자동으로 배정됩니다!
+                </p>
+            </div>
+
+            <div class="p-6 sm:p-8">
+                <div class="mb-5">
+                    <label for="input-user-name" class="block font-bold text-sm text-gray-700 mb-2 whitespace-nowrap">
+                        🙋‍♂️ 청년부 이름 (실명 입력)
+                    </label>
+                    <input type="text" id="input-user-name" maxlength="10"
+                        class="w-full px-4 py-4 text-center font-playful text-2xl text-gray-800 bg-rose-50/60 border-2 border-rose-300 rounded-2xl focus:outline-none focus:border-rose-500 focus:bg-white transition"
+                        placeholder="예: 안정민">
+                    <p id="name-error" class="text-xs text-rose-600 font-bold mt-2 text-center hidden break-keep">
+                        이름을 두 글자 이상 입력해주세요! 🙏
+                    </p>
+                </div>
+
+                <div class="bg-amber-50 rounded-xl p-3.5 mb-6 text-xs text-amber-900/80 flex items-center gap-2.5 border border-amber-200/70 break-keep leading-relaxed">
+                    <span class="text-lg shrink-0">🔒</span>
+                    <span>입력하신 이름은 다음 화면에서 가운데 글자가 가려져(예: <strong>안*민</strong>) 안전하게 표시됩니다.</span>
+                </div>
+
+                <div class="space-y-2.5">
+                    <button id="btn-confirm-name" type="button"
+                        class="w-full py-4 px-6 bg-gradient-to-r from-rose-500 to-amber-500 hover:from-rose-600 hover:to-amber-600 text-white font-playful text-xl rounded-2xl shadow-lg shadow-rose-500/25 border-2 border-white flex items-center justify-center gap-2 transition active:scale-95 cursor-pointer whitespace-nowrap">
+                        <span>팀 배정 확인하기</span>
+                        <span>✨</span>
+                    </button>
+                    <button id="btn-back-to-invite" type="button"
+                        class="w-full py-2 text-xs text-gray-400 hover:text-gray-600 cursor-pointer whitespace-nowrap">
+                        ← 초대장으로 돌아가기
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             STEP 3: TEAM ASSIGNMENT TICKET & MASKED NAME
+        ========================================================= -->
+        <section id="view-ticket" class="hidden bg-hbdCream/95 backdrop-blur-md rounded-3xl shadow-2xl overflow-hidden border-4 border-white transition-all duration-500">
+            
+            <!-- Ticket Header -->
+            <div id="ticket-header" class="bg-gradient-to-r from-rose-500 to-amber-500 p-6 text-center text-white relative">
+                <span class="inline-block bg-white/25 backdrop-blur-xs text-white font-bold text-xs px-3 py-1 rounded-full mb-2 whitespace-nowrap">
+                    HBD 1225 • 참석 확정 입장권
+                </span>
+                <h2 class="font-playful text-2xl sm:text-3xl tracking-wide poster-title-shadow break-keep">
+                    🎟️ <span id="masked-user-name" class="underline decoration-amber-200 decoration-wavy whitespace-nowrap">안*민</span> 님 환영합니다!
+                </h2>
+            </div>
+
+            <!-- Team Result Card -->
+            <div class="p-5 sm:p-7 text-center">
+                <p class="text-xs font-bold text-gray-500 mb-2 break-keep">예수님 생일 파티 팀 배정 결과</p>
+                
+                <div id="team-card" class="rounded-2xl p-5 mb-5 border-2 shadow-md transform transition-all">
+                    <div id="team-icon-box" class="w-16 h-16 mx-auto mb-2 rounded-full bg-white shadow-sm flex items-center justify-center text-3xl border-2 border-white">
+                        🕊️
+                    </div>
+                    <div id="team-badge" class="inline-block px-3 py-1 rounded-full text-xs font-black tracking-wider mb-1 whitespace-nowrap">
+                        A팀
+                    </div>
+                    <h3 id="team-name" class="font-playful text-3xl sm:text-4xl mb-1 whitespace-nowrap">
+                        임마누엘팀
+                    </h3>
+                    <p id="team-verse" class="text-xs sm:text-sm font-bold opacity-90 break-keep leading-snug">
+                        "하나님이 우리와 함께 계시다! (마 1:23)"
+                    </p>
+                </div>
+
+                <!-- Ticket Perforation Divider -->
+                <div class="ticket-divider my-5"></div>
+
+                <!-- Confirmed Event Details (Prevent single char wrapping) -->
+                <div class="text-left bg-rose-50/60 rounded-2xl p-4 space-y-2.5 border border-rose-100 mb-5 text-sm">
+                    <div class="flex justify-between items-start gap-3">
+                        <span class="text-gray-500 font-bold whitespace-nowrap shrink-0">📅 일시</span>
+                        <span id="ticket-time" class="font-bold text-gray-800 text-right break-keep leading-snug">12월 25일(금) 오후 2시</span>
+                    </div>
+                    <div class="flex justify-between items-start gap-3">
+                        <span class="text-gray-500 font-bold whitespace-nowrap shrink-0">⛪ 장소</span>
+                        <span id="ticket-place" class="font-bold text-gray-800 text-right break-keep leading-snug">교회 본관 3층 청년부실</span>
+                    </div>
+                    <div class="flex justify-between items-start gap-3">
+                        <span class="text-gray-500 font-bold whitespace-nowrap shrink-0">🕊️ 안내</span>
+                        <span id="ticket-note" class="font-medium text-gray-700 text-right break-keep leading-snug">기쁜 마음으로 함께해요!</span>
+                    </div>
+                    <div class="pt-2 border-t border-rose-200/70 flex justify-between items-center gap-2">
+                        <span class="text-rose-600 font-bold whitespace-nowrap shrink-0">🎁 참가 조건</span>
+                        <span class="font-bold text-rose-700 bg-white px-2.5 py-1 rounded-lg border border-rose-200 text-right break-keep leading-snug shadow-2xs">2만원 이하 선물, 포장 필수</span>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="space-y-2.5">
+                    <button id="btn-kakao-share" type="button"
+                        class="w-full py-3.5 px-4 bg-[#FEE500] hover:bg-[#FADA0A] text-[#191919] font-playful text-base sm:text-lg rounded-2xl shadow-md flex items-center justify-center gap-2 transition active:scale-95 cursor-pointer whitespace-nowrap border border-yellow-300">
+                        <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3C6.48 3 2 6.58 2 11c0 2.84 1.86 5.33 4.66 6.75-.15.54-.96 3.47-.99 3.69 0 0-.02.16.08.22.1.06.22.02.22.02.29-.04 3.37-2.2 3.91-2.57.69.1 1.4.15 2.12.15 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/>
+                        </svg>
+                        <span>카카오톡 단톡방에 결과 공유</span>
+                    </button>
+
+                    <button id="btn-share" type="button"
+                        class="w-full py-3 px-4 bg-gradient-to-r from-amber-400 to-rose-500 hover:from-amber-500 hover:to-rose-600 text-white font-playful text-sm sm:text-base rounded-2xl shadow-sm flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer whitespace-nowrap">
+                        <span>💌 내 팀 결과 & 초대장 문구 복사</span>
+                    </button>
+                    
+                    <button id="btn-reset" type="button"
+                        class="w-full py-2 text-xs text-gray-400 hover:text-gray-600 underline cursor-pointer whitespace-nowrap">
+                        이름 다시 입력하기 / 처음으로
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- CREATOR PIN AUTHENTICATION MODAL -->
+    <div id="pin-modal" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-xs p-6 shadow-2xl border-4 border-rose-200 text-center">
+            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mx-auto mb-2.5">
+                🔐
+            </div>
+            <h3 class="font-playful text-xl text-gray-800 whitespace-nowrap">제작자 전용 잠금</h3>
+            <p class="text-xs text-gray-500 mt-1 mb-4 break-keep leading-relaxed">
+                일정·사진 수정은 제작자만 가능합니다.<br>비밀번호 4자리를 입력해주세요. (초기: <span class="font-bold text-rose-600">1225</span>)
+            </p>
+            <input type="password" id="input-creator-pin" inputmode="numeric" maxlength="8"
+                class="w-full px-4 py-3 text-center font-playful text-2xl tracking-widest bg-rose-50/70 border-2 border-rose-300 rounded-2xl focus:outline-none focus:border-rose-500 focus:bg-white transition"
+                placeholder="••••">
+            <p id="pin-error" class="text-xs text-rose-600 font-bold mt-2 hidden break-keep">
+                비밀번호가 일치하지 않습니다! ❌
+            </p>
+            <div class="grid grid-cols-2 gap-2 mt-5">
+                <button id="btn-cancel-pin" type="button" class="py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-600 font-bold text-sm rounded-xl cursor-pointer transition whitespace-nowrap">
+                    취소
+                </button>
+                <button id="btn-verify-pin" type="button" class="py-2.5 bg-gradient-to-r from-rose-500 to-amber-500 text-white font-bold text-sm rounded-xl shadow-sm cursor-pointer transition whitespace-nowrap">
+                    확인
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ORGANIZER SETTINGS MODAL -->
+    <div id="settings-modal" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-sm p-6 shadow-2xl border-4 border-rose-200 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="font-playful text-xl text-rose-600 whitespace-nowrap">⚙️ 초대장 일정/사진 설정</h3>
+                <button id="btn-close-settings" type="button" class="text-gray-400 hover:text-gray-700 text-xl font-bold p-1 cursor-pointer">✕</button>
+            </div>
+            <p class="text-xs text-gray-500 mb-4 break-keep leading-relaxed">
+                수정 후 저장하면 URL에 일정이 자동 반영되며, 아래에서 배경과 프로필 사진도 내 폰 사진으로 즉시 바꿀 수 있습니다.
+            </p>
+            <div class="space-y-3 text-sm">
+                <div>
+                    <label class="block font-bold text-gray-700 mb-1 whitespace-nowrap">📅 일시</label>
+                    <input type="text" id="input-time" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl focus:outline-none focus:border-rose-500" placeholder="예: 12월 25일(금) 오후 2시">
+                </div>
+                <div>
+                    <label class="block font-bold text-gray-700 mb-1 whitespace-nowrap">⛪ 장소 (교회 내 위치)</label>
+                    <input type="text" id="input-place" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl focus:outline-none focus:border-rose-500" placeholder="예: 교회 본관 3층 청년부실">
+                </div>
+                <div>
+                    <label class="block font-bold text-gray-700 mb-1 whitespace-nowrap">🕊️ 추가 안내 문구</label>
+                    <input type="text" id="input-note" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl focus:outline-none focus:border-rose-500" placeholder="예: 청년부 지체 누구나 환영합니다!">
+                </div>
+                <div class="pt-1">
+                    <label class="block font-bold text-gray-700 mb-1.5 whitespace-nowrap">🖼️ 프로필 & 떠다니는 사진 바꾸기</label>
+                    <div class="flex items-center gap-2">
+                        <label for="input-photo-file" class="flex-1 py-2.5 px-3 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs rounded-xl border border-rose-200 text-center cursor-pointer transition whitespace-nowrap">
+                            📁 사진 파일 선택하기
+                        </label>
+                        <button id="btn-reset-photo" type="button" class="py-2.5 px-3 bg-gray-100 hover:bg-gray-200 text-gray-600 font-bold text-xs rounded-xl cursor-pointer transition whitespace-nowrap">
+                            기본값
+                        </button>
+                    </div>
+                    <input type="file" id="input-photo-file" accept="image/*" class="hidden">
+                </div>
+                <div class="pt-1 border-t border-gray-100">
+                    <label class="block font-bold text-gray-700 mb-1 whitespace-nowrap">🔑 제작자 비밀번호 변경</label>
+                    <input type="text" id="input-new-pin" maxlength="8" class="w-full px-3.5 py-2 border border-gray-300 rounded-xl focus:outline-none focus:border-rose-500 text-sm" placeholder="새 비밀번호 (기본: 1225)">
+                </div>
+            </div>
+            <div class="mt-6 space-y-2">
+                <button id="btn-save-settings" type="button" class="w-full py-3 bg-gradient-to-r from-rose-500 to-amber-500 hover:from-rose-600 hover:to-amber-600 text-white font-bold rounded-xl shadow-md transition cursor-pointer whitespace-nowrap">
+                    저장하고 적용하기
+                </button>
+                <button id="btn-clear-roster" type="button" class="w-full py-2 text-xs text-gray-400 hover:text-rose-600 cursor-pointer whitespace-nowrap">
+                    팀 배정 명단 초기화
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-gray-900/95 text-white text-sm font-medium px-5 py-3 rounded-full shadow-xl z-50 opacity-0 pointer-events-none transition-opacity duration-300 whitespace-nowrap">
+        클립보드에 복사되었습니다!
+    </div>
+
+    <!-- REAL-TIME LIVE ATTENDANCE BANNER (Pop-up Notification across devices) -->
+    <div id="live-alert-banner" class="fixed top-4 left-1/2 -translate-x-1/2 -translate-y-28 opacity-0 pointer-events-none z-50 transition-all duration-500 w-[92%] max-w-sm">
+        <div class="bg-white/95 backdrop-blur-md border-2 border-rose-300 rounded-2xl p-3.5 shadow-2xl flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-rose-500 to-amber-400 text-white flex items-center justify-center text-xl shrink-0 shadow-sm animate-bounce">
+                🔔
+            </div>
+            <div class="min-w-0 flex-1">
+                <p class="text-[11px] font-black text-rose-500 tracking-wide">실시간 참석 알림 ✨</p>
+                <p id="live-alert-text" class="text-sm font-bold text-gray-800 truncate">
+                    안*민 님이 [A팀 · 임마누엘팀]으로 참석 확정!
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, addDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // ==========================================
+        // 1. STATE & CONSTANTS
+        // ==========================================
+        const DEFAULT_PHOTO = 'images (4)_2.jpg';
+        const FALLBACK_PHOTO = 'images (4).jpg';
+
+        const state = {
+            time: '12월 25일(금) 오후 2시',
+            place: '교회 본관 3층 청년부실',
+            note: '청년부 지체 누구나! 참석 후 이름을 입력하면 팀이 자동 배정됩니다.',
+            creatorPin: '1225',
+            dodgeCount: 0,
+            acceptScale: 1,
+            photoSrc: DEFAULT_PHOTO,
+            roster: [],
+            user: null,
+            isInitialSnapshot: true,
+            knownIds: new Set()
+        };
+
+        const dodgeMessages = [
+            "어라? 예수님 생일인데 거절 버튼이 도망가네요! 😜",
+            "주님 오신 날 안 오면 섭섭해요~ 다시 눌러보세요! 🎂",
+            "버튼이 은혜받고 도망갔습니다 🏃‍♂️💨",
+            "성탄절 오후엔 역시 교회 청년부 모임이죠! ⛪",
+            "거절하기는 불가! 오른쪽/위쪽 참석 버튼을 눌러주세요 ✨",
+            "도망가는 거절 버튼 잡기 실패! 그냥 참석 누르시죠? 😎"
+        ];
+
+        const TEAMS = {
+            A: {
+                code: 'A팀',
+                name: '임마누엘팀',
+                verse: '"하나님이 우리와 함께 계시다! (마 1:23)"',
+                icon: '🕊️',
+                cardClass: 'bg-gradient-to-br from-sky-50 to-blue-100 border-blue-300 text-blue-950',
+                badgeClass: 'bg-blue-600 text-white',
+                headerGradient: 'from-blue-600 via-indigo-500 to-rose-500',
+                pillClass: 'bg-blue-50 text-blue-700 border-blue-200'
+            },
+            B: {
+                code: 'B팀',
+                name: '할렐루야팀',
+                verse: '"여호와를 찬양하라! 기쁨이 넘치는 팀 (시 150:6)"',
+                icon: '🎺',
+                cardClass: 'bg-gradient-to-br from-amber-50 to-orange-100 border-amber-300 text-amber-950',
+                badgeClass: 'bg-amber-500 text-white',
+                headerGradient: 'from-amber-500 via-orange-500 to-rose-500',
+                pillClass: 'bg-amber-50 text-amber-800 border-amber-200'
+            }
+        };
+
+        // ==========================================
+        // 2. CLOUD REAL-TIME SYNC & LIVE NOTIFICATIONS
+        // ==========================================
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'hbd1225-party';
+
+        // Gentle chime sound using Web Audio API when someone joins
+        function playNotificationChime() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const now = ctx.currentTime;
+
+                [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+                    gain.gain.setValueAtTime(0.08, now + idx * 0.09);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.09 + 0.45);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now + idx * 0.09);
+                    osc.stop(now + idx * 0.09 + 0.45);
+                });
+            } catch (e) {}
+        }
+
+        let liveAlertTimer = null;
+        function showLiveJoinAlert(maskedName, teamKey) {
+            const banner = document.getElementById('live-alert-banner');
+            const textEl = document.getElementById('live-alert-text');
+            if (!banner || !textEl) return;
+
+            const team = TEAMS[teamKey] || TEAMS.A;
+            textEl.textContent = `${maskedName} 님이 [${team.code} · ${team.name}]으로 참석 확정!`;
+
+            banner.classList.remove('-translate-y-28', 'opacity-0');
+            banner.classList.add('translate-y-0', 'opacity-100');
+            playNotificationChime();
+
+            if (liveAlertTimer) clearTimeout(liveAlertTimer);
+            liveAlertTimer = setTimeout(() => {
+                banner.classList.remove('translate-y-0', 'opacity-100');
+                banner.classList.add('-translate-y-28', 'opacity-0');
+            }, 4200);
+        }
+
+        async function initCloudSync() {
+            try {
+                if (typeof __firebase_config === 'undefined') return;
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
+                }
+
+                if (!currentUser) return;
+
+                // Listen to shared event settings
+                const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'main');
+                onSnapshot(settingsRef, (snap) => {
+                    if (snap.exists()) {
+                        const data = snap.data();
+                        if (data.time) state.time = data.time;
+                        if (data.place) state.place = data.place;
+                        if (data.note) state.note = data.note;
+                        if (data.creatorPin) state.creatorPin = data.creatorPin;
+                        if (data.photoSrc) applyPhotoEverywhere(data.photoSrc);
+                        updateEventDisplay();
+                    }
+                }, (err) => console.error('Settings sync error:', err));
+
+                // Listen to real-time attendees collection
+                const attendeesRef = collection(db, 'artifacts', appId, 'public', 'data', 'attendees');
+                onSnapshot(attendeesRef, (snapshot) => {
+                    const list = [];
+                    snapshot.forEach((docSnap) => {
+                        list.push({ id: docSnap.id, ...docSnap.data() });
+                    });
+
+                    // Sort in memory by createdAt
+                    list.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+
+                    if (state.isInitialSnapshot) {
+                        list.forEach(item => state.knownIds.add(item.id));
+                        state.isInitialSnapshot = false;
+                    } else {
+                        snapshot.docChanges().forEach((change) => {
+                            if (change.type === 'added' && !state.knownIds.has(change.doc.id)) {
+                                state.knownIds.add(change.doc.id);
+                                const data = change.doc.data();
+                                // Show live alert banner across all connected devices
+                                showLiveJoinAlert(data.maskedName, data.team);
+                            }
+                        });
+                    }
+
+                    state.roster = list;
+                    renderLiveRosterUI();
+                }, (err) => console.error('Attendees sync error:', err));
+            } catch (e) {
+                console.error('Cloud init fallback to memory:', e);
+            }
+        }
+
+        // ==========================================
+        // 3. PHOTO MANAGEMENT (NO CUSTOM SVG DRAWINGS)
+        // ==========================================
+        function applyPhotoEverywhere(src) {
+            state.photoSrc = src;
+            const heroImg = document.getElementById('hero-jesus-photo');
+            if (heroImg) {
+                heroImg.onerror = function() {
+                    if (this.src.indexOf(FALLBACK_PHOTO) === -1 && src === DEFAULT_PHOTO) {
+                        this.src = FALLBACK_PHOTO;
+                    }
+                };
+                heroImg.src = src;
+            }
+
+            const floatingImgs = document.querySelectorAll('.floating-user-photo');
+            floatingImgs.forEach(img => {
+                img.onerror = function() {
+                    if (this.src.indexOf(FALLBACK_PHOTO) === -1 && src === DEFAULT_PHOTO) {
+                        this.src = FALLBACK_PHOTO;
+                    }
+                };
+                img.src = src;
+            });
+        }
+
+        function initFloatingPhotos() {
+            const container = document.getElementById('floating-photos-layer');
+            if (!container) return;
+            container.innerHTML = '';
+
+            // 6 compact floating photo stickers positioned near outer edges so text stays readable
+            const photoConfigs = [
+                { top: '2.5%', left: '2.5%', width: 54, height: 68, rotStart: -12, rotMid: -4, rotEnd: 6, dur: 5.5, delay: 0, driftX: 8, driftY: -10 },
+                { top: '3%', right: '3.5%', width: 56, height: 70, rotStart: 10, rotMid: 2, rotEnd: -8, dur: 6.2, delay: 0.7, driftX: -8, driftY: 9 },
+                { top: '46%', left: '1.5%', width: 50, height: 62, rotStart: 8, rotMid: -6, rotEnd: 12, dur: 7.0, delay: 1.3, driftX: 6, driftY: -12 },
+                { top: '50%', right: '2%', width: 50, height: 62, rotStart: -10, rotMid: 5, rotEnd: -6, dur: 6.5, delay: 0.4, driftX: -6, driftY: -10 },
+                { bottom: '2.5%', left: '2.5%', width: 54, height: 68, rotStart: -7, rotMid: 6, rotEnd: -11, dur: 5.8, delay: 1.1, driftX: 9, driftY: -9 },
+                { bottom: '2.5%', right: '3.5%', width: 52, height: 66, rotStart: 11, rotMid: -3, rotEnd: 9, dur: 6.8, delay: 1.7, driftX: -8, driftY: -10 }
+            ];
+
+            photoConfigs.forEach(cfg => {
+                const card = document.createElement('div');
+                card.className = 'floating-photo-card opacity-95';
+                card.style.width = `${cfg.width}px`;
+                card.style.height = `${cfg.height}px`;
+                if (cfg.top) card.style.top = cfg.top;
+                if (cfg.bottom) card.style.bottom = cfg.bottom;
+                if (cfg.left) card.style.left = cfg.left;
+                if (cfg.right) card.style.right = cfg.right;
+
+                card.style.setProperty('--rot-start', `${cfg.rotStart}deg`);
+                card.style.setProperty('--rot-mid', `${cfg.rotMid}deg`);
+                card.style.setProperty('--rot-end', `${cfg.rotEnd}deg`);
+                card.style.setProperty('--dur', `${cfg.dur}s`);
+                card.style.setProperty('--delay', `${cfg.delay}s`);
+                card.style.setProperty('--drift-x', `${cfg.driftX}px`);
+                card.style.setProperty('--drift-y', `${cfg.driftY}px`);
+
+                const img = document.createElement('img');
+                img.src = state.photoSrc;
+                img.alt = '예수님 생일 파티 사진';
+                img.className = 'floating-user-photo w-full h-full object-cover object-top rounded-[11px]';
+                img.onerror = function() {
+                    if (this.src.indexOf(FALLBACK_PHOTO) === -1 && state.photoSrc === DEFAULT_PHOTO) {
+                        this.src = FALLBACK_PHOTO;
+                    }
+                };
+
+                const bubble = document.createElement('div');
+                bubble.className = 'floating-speech-bubble';
+                bubble.textContent = '올꺼지?';
+
+                card.appendChild(img);
+                card.appendChild(bubble);
+                container.appendChild(card);
+            });
+        }
+
+        // ==========================================
+        // 4. NAME MASKING & TEAM BALANCING LOGIC
+        // ==========================================
+        function maskKoreanName(rawName) {
+            const name = rawName.trim();
+            const len = name.length;
+            if (len <= 1) return name + '*';
+            if (len === 2) return name[0] + '*';
+            if (len === 3) return name[0] + '*' + name[2];
+            const mid = Math.floor(len / 2);
+            return name.slice(0, mid) + '*' + name.slice(mid + 1);
+        }
+
+        async function assignBalancedTeam(maskedName) {
+            const countA = state.roster.filter(m => m.team === 'A').length;
+            const countB = state.roster.filter(m => m.team === 'B').length;
+
+            let chosenTeam = 'A';
+            if (countA < countB) {
+                chosenTeam = 'A';
+            } else if (countB < countA) {
+                chosenTeam = 'B';
+            } else {
+                chosenTeam = Math.random() < 0.5 ? 'A' : 'B';
+            }
+
+            if (db && currentUser) {
+                try {
+                    const attendeesRef = collection(db, 'artifacts', appId, 'public', 'data', 'attendees');
+                    const docRef = await addDoc(attendeesRef, {
+                        maskedName,
+                        team: chosenTeam,
+                        createdAt: Date.now()
+                    });
+                    state.knownIds.add(docRef.id);
+                    showLiveJoinAlert(maskedName, chosenTeam);
+                } catch (e) {
+                    state.roster.push({ maskedName, team: chosenTeam });
+                    renderLiveRosterUI();
+                    showLiveJoinAlert(maskedName, chosenTeam);
+                }
+            } else {
+                state.roster.push({ maskedName, team: chosenTeam });
+                renderLiveRosterUI();
+                showLiveJoinAlert(maskedName, chosenTeam);
+            }
+
+            return chosenTeam;
+        }
+
+        function renderLiveRosterUI() {
+            let rosterBox = document.getElementById('live-roster-box');
+            const ticketSection = document.getElementById('view-ticket');
+            if (!ticketSection) return;
+
+            if (!rosterBox) {
+                const container = ticketSection.querySelector('.p-5');
+                if (!container) return;
+                rosterBox = document.createElement('div');
+                rosterBox.id = 'live-roster-box';
+                rosterBox.className = 'bg-white/90 rounded-2xl p-3.5 border border-rose-200/80 mb-5 text-left';
+                const actionArea = container.querySelector('.space-y-2\\.5');
+                container.insertBefore(rosterBox, actionArea);
+            }
+
+            const teamA = state.roster.filter(m => m.team === 'A');
+            const teamB = state.roster.filter(m => m.team === 'B');
+
+            rosterBox.innerHTML = `
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-black text-rose-600 flex items-center gap-1">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping inline-block"></span>
+                        실시간 팀별 참석 현황 (총 ${state.roster.length}명)
+                    </span>
+                </div>
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                    <div class="bg-blue-50/80 rounded-xl p-2.5 border border-blue-100">
+                        <p class="font-bold text-blue-700 mb-1">🕊️ 임마누엘팀 (${teamA.length}명)</p>
+                        <p class="text-gray-600 leading-relaxed break-keep">
+                            ${teamA.length ? teamA.map(m => m.maskedName).join(', ') : '첫 주인공 대기중'}
+                        </p>
+                    </div>
+                    <div class="bg-amber-50/80 rounded-xl p-2.5 border border-amber-100">
+                        <p class="font-bold text-amber-800 mb-1">🎺 할렐루야팀 (${teamB.length}명)</p>
+                        <p class="text-gray-600 leading-relaxed break-keep">
+                            ${teamB.length ? teamB.map(m => m.maskedName).join(', ') : '첫 주인공 대기중'}
+                        </p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // 5. URL & DISPLAY SYNC
+        // ==========================================
+        function loadEventSettings() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                if (params.get('t')) state.time = params.get('t');
+                if (params.get('p')) state.place = params.get('p');
+                if (params.get('n')) state.note = params.get('n');
+            } catch (e) {}
+
+            updateEventDisplay();
+            applyPhotoEverywhere(state.photoSrc);
+        }
+
+        function updateEventDisplay() {
+            document.getElementById('display-time').textContent = state.time;
+            document.getElementById('display-place').textContent = state.place;
+            document.getElementById('display-note').textContent = state.note;
+
+            document.getElementById('ticket-time').textContent = state.time;
+            document.getElementById('ticket-place').textContent = state.place;
+            document.getElementById('ticket-note').textContent = state.note;
+        }
+
+        function buildShareableURL() {
+            const url = new URL(window.location.href.split('?')[0]);
+            url.searchParams.set('t', state.time);
+            url.searchParams.set('p', state.place);
+            url.searchParams.set('n', state.note);
+            return url.toString();
+        }
+
+        // ==========================================
+        // 6. RUNAWAY DECLINE BUTTON
+        // ==========================================
+        const btnDecline = document.getElementById('btn-decline');
+        const btnAccept = document.getElementById('btn-accept');
+        const dodgeHint = document.getElementById('dodge-hint');
+
+        function moveDeclineButton(e) {
+            if (e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            state.dodgeCount++;
+
+            const maxX = Math.min(125, window.innerWidth * 0.28);
+            const maxY = 95;
+            const randomX = (Math.random() * 2 - 1) * maxX;
+            const randomY = (Math.random() * 2 - 1) * maxY;
+            const randomRotate = (Math.random() * 26 - 13);
+
+            btnDecline.style.transform = `translate(${randomX}px, ${randomY}px) rotate(${randomRotate}deg)`;
+            btnDecline.classList.remove('bg-gray-100', 'text-gray-600');
+            btnDecline.classList.add('bg-rose-100', 'text-rose-700', 'border-rose-300');
+
+            state.acceptScale = Math.min(1.16, 1 + state.dodgeCount * 0.03);
+            btnAccept.style.transform = `scale(${state.acceptScale})`;
+
+            const msg = dodgeMessages[(state.dodgeCount - 1) % dodgeMessages.length];
+            dodgeHint.textContent = msg;
+            dodgeHint.classList.remove('opacity-0');
+            dodgeHint.classList.add('opacity-100');
+
+            if (state.dodgeCount === 4) {
+                btnDecline.textContent = '못 도망가겠어요 🏳️';
+            } else if (state.dodgeCount >= 6) {
+                btnDecline.textContent = '사실 가고 싶어요 ❤️';
+            }
+        }
+
+        btnDecline.addEventListener('mouseenter', moveDeclineButton);
+        btnDecline.addEventListener('touchstart', moveDeclineButton, { passive: false });
+        btnDecline.addEventListener('click', moveDeclineButton);
+
+        // ==========================================
+        // 7. VIEW TRANSITIONS (INVITE -> NAME -> TICKET)
+        // ==========================================
+        const viewInvitation = document.getElementById('view-invitation');
+        const viewNameInput = document.getElementById('view-name-input');
+        const viewTicket = document.getElementById('view-ticket');
+        const inputUserName = document.getElementById('input-user-name');
+        const nameError = document.getElementById('name-error');
+
+        function showStep(stepName) {
+            viewInvitation.classList.add('hidden');
+            viewNameInput.classList.add('hidden');
+            viewTicket.classList.add('hidden');
+
+            if (stepName === 'invite') viewInvitation.classList.remove('hidden');
+            if (stepName === 'name') {
+                viewNameInput.classList.remove('hidden');
+                setTimeout(() => inputUserName.focus(), 100);
+            }
+            if (stepName === 'ticket') viewTicket.classList.remove('hidden');
+        }
+
+        btnAccept.addEventListener('click', () => {
+            showStep('name');
+        });
+
+        document.getElementById('btn-back-to-invite').addEventListener('click', () => {
+            showStep('invite');
+        });
+
+        async function handleConfirmName() {
+            const rawName = inputUserName.value.trim();
+            if (rawName.length < 2) {
+                nameError.classList.remove('hidden');
+                inputUserName.focus();
+                return;
+            }
+            nameError.classList.add('hidden');
+
+            const btnConfirm = document.getElementById('btn-confirm-name');
+            btnConfirm.disabled = true;
+
+            const maskedName = maskKoreanName(rawName);
+            const teamKey = await assignBalancedTeam(maskedName);
+
+            state.user = { maskedName, teamKey };
+            renderTicket(state.user);
+            renderLiveRosterUI();
+            showStep('ticket');
+            triggerCelebrationConfetti();
+            btnConfirm.disabled = false;
+        }
+
+        document.getElementById('btn-confirm-name').addEventListener('click', handleConfirmName);
+        inputUserName.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') handleConfirmName();
+        });
+
+        function renderTicket({ maskedName, teamKey }) {
+            const team = TEAMS[teamKey] || TEAMS.A;
+
+            document.getElementById('masked-user-name').textContent = maskedName;
+
+            const ticketHeader = document.getElementById('ticket-header');
+            ticketHeader.className = `bg-gradient-to-r ${team.headerGradient} p-6 text-center text-white relative`;
+
+            const teamCard = document.getElementById('team-card');
+            teamCard.className = `rounded-2xl p-5 mb-5 border-2 shadow-md transform transition-all ${team.cardClass}`;
+
+            const teamBadge = document.getElementById('team-badge');
+            teamBadge.className = `inline-block px-3 py-1 rounded-full text-xs font-black tracking-wider mb-1 whitespace-nowrap ${team.badgeClass}`;
+            teamBadge.textContent = team.code;
+
+            document.getElementById('team-icon-box').textContent = team.icon;
+            document.getElementById('team-name').textContent = team.name;
+            document.getElementById('team-verse').textContent = team.verse;
+        }
+
+        function triggerCelebrationConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 85,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#FB7185', '#F59E0B', '#3B82F6', '#FDE047', '#FFFFFF']
+                });
+            }
+        }
+
+        document.getElementById('btn-reset').addEventListener('click', () => {
+            state.user = null;
+            inputUserName.value = '';
+            showStep('name');
+        });
+
+        // ==========================================
+        // 8. SHARE & SETTINGS MODAL
+        // ==========================================
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.remove('opacity-0');
+            toast.classList.add('opacity-100');
+            setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0');
+            }, 2500);
+        }
+
+        function copyTextToClipboard(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('💌 초대장 문구와 링크가 복사되었습니다!');
+            } catch (err) {
+                showToast('복사에 실패했습니다. URL을 직접 복사해주세요.');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function getShareMessageText() {
+            const shareUrl = buildShareableURL();
+            const userName = document.getElementById('masked-user-name').textContent;
+            const teamCode = document.getElementById('team-badge').textContent;
+            const teamName = document.getElementById('team-name').textContent;
+
+            return `[✨ 2026 성탄절 교회 청년부 모임 · 예수님 생일 파티 특별 초대장]\n\n` +
+                `🎟️ ${userName} 님은 [${teamCode} · ${teamName}]으로 배정되었습니다!\n` +
+                `📅 일시: ${state.time}\n` +
+                `⛪ 장소: ${state.place}\n` +
+                `🎁 참가 조건: 2만원 이하 선물, 포장 필수\n\n` +
+                `👇 아래 초대장 링크에서 참석 누르고 팀 확인하기!\n${shareUrl}`;
+        }
+
+        document.getElementById('btn-share').addEventListener('click', () => {
+            copyTextToClipboard(getShareMessageText());
+        });
+
+        document.getElementById('btn-kakao-share').addEventListener('click', async () => {
+            const shareText = getShareMessageText();
+            const shareUrl = buildShareableURL();
+
+            // Copy message first so user can paste directly into KakaoTalk chat room if needed
+            copyTextToClipboard(shareText);
+
+            // Try Web Share API on mobile (allows direct selection of KakaoTalk chat room)
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: '✨ 2026 예수님 생일 파티 초대장',
+                        text: shareText,
+                        url: shareUrl
+                    });
+                    return;
+                } catch (err) {
+                    if (err && err.name === 'AbortError') return;
+                }
+            }
+
+            // Fallback: attempt KakaoTalk custom URL scheme on mobile devices
+            const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+            if (isMobile) {
+                window.location.href = `kakaotalk://msg/text/${encodeURIComponent(shareText)}`;
+            }
+            showToast('💬 문구가 복사되었습니다! 카카오톡 단톡방에 붙여넣기 해주세요.');
+        });
+
+        // Creator PIN Gate & Settings Modal
+        const pinModal = document.getElementById('pin-modal');
+        const inputCreatorPin = document.getElementById('input-creator-pin');
+        const pinError = document.getElementById('pin-error');
+
+        const settingsModal = document.getElementById('settings-modal');
+        const inputTime = document.getElementById('input-time');
+        const inputPlace = document.getElementById('input-place');
+        const inputNote = document.getElementById('input-note');
+        const inputNewPin = document.getElementById('input-new-pin');
+        const inputPhotoFile = document.getElementById('input-photo-file');
+
+        function openPinModal() {
+            inputCreatorPin.value = '';
+            pinError.classList.add('hidden');
+            pinModal.classList.remove('hidden');
+            pinModal.classList.add('flex');
+            setTimeout(() => inputCreatorPin.focus(), 100);
+        }
+
+        function closePinModal() {
+            pinModal.classList.add('hidden');
+            pinModal.classList.remove('flex');
+        }
+
+        function openCreatorSettings() {
+            inputTime.value = state.time;
+            inputPlace.value = state.place;
+            inputNote.value = state.note;
+            inputNewPin.value = state.creatorPin;
+            settingsModal.classList.remove('hidden');
+            settingsModal.classList.add('flex');
+        }
+
+        function verifyCreatorPin() {
+            const entered = inputCreatorPin.value.trim();
+            if (entered === state.creatorPin) {
+                closePinModal();
+                openCreatorSettings();
+            } else {
+                pinError.classList.remove('hidden');
+                inputCreatorPin.value = '';
+                inputCreatorPin.focus();
+            }
+        }
+
+        document.getElementById('btn-open-settings').addEventListener('click', openPinModal);
+        document.getElementById('btn-cancel-pin').addEventListener('click', closePinModal);
+        document.getElementById('btn-verify-pin').addEventListener('click', verifyCreatorPin);
+        inputCreatorPin.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') verifyCreatorPin();
+        });
+
+        function closeSettingsModal() {
+            settingsModal.classList.add('hidden');
+            settingsModal.classList.remove('flex');
+        }
+
+        document.getElementById('btn-close-settings').addEventListener('click', closeSettingsModal);
+
+        inputPhotoFile.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                const imgObj = new Image();
+                imgObj.onload = function() {
+                    // Resize & compress image so it can also sync across cloud devices safely
+                    const canvas = document.createElement('canvas');
+                    const maxDim = 420;
+                    let w = imgObj.width;
+                    let h = imgObj.height;
+                    if (w > maxDim || h > maxDim) {
+                        if (w > h) {
+                            h = Math.round((h * maxDim) / w);
+                            w = maxDim;
+                        } else {
+                            w = Math.round((w * maxDim) / h);
+                            h = maxDim;
+                        }
+                    }
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(imgObj, 0, 0, w, h);
+                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+
+                    applyPhotoEverywhere(compressedDataUrl);
+                    showToast('🖼️ 사진이 적용되었습니다! [저장하고 적용하기]를 눌러주세요.');
+                };
+                imgObj.src = evt.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        document.getElementById('btn-reset-photo').addEventListener('click', () => {
+            applyPhotoEverywhere(DEFAULT_PHOTO);
+            showToast('기본 사진으로 되돌렸습니다.');
+        });
+
+        document.getElementById('btn-save-settings').addEventListener('click', async () => {
+            if (inputTime.value.trim()) state.time = inputTime.value.trim();
+            if (inputPlace.value.trim()) state.place = inputPlace.value.trim();
+            if (inputNote.value.trim()) state.note = inputNote.value.trim();
+            if (inputNewPin.value.trim().length >= 4) {
+                state.creatorPin = inputNewPin.value.trim();
+            }
+
+            updateEventDisplay();
+
+            if (db && currentUser) {
+                try {
+                    const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'main');
+                    await setDoc(settingsRef, {
+                        time: state.time,
+                        place: state.place,
+                        note: state.note,
+                        creatorPin: state.creatorPin,
+                        photoSrc: state.photoSrc
+                    });
+                } catch (e) {}
+            }
+
+            try {
+                if (!window.location.href.startsWith('blob:')) {
+                    const newUrl = buildShareableURL();
+                    window.history.replaceState({}, '', newUrl);
+                }
+            } catch (e) {}
+
+            closeSettingsModal();
+            showToast('✅ 제작자 설정이 저장되어 모든 기기에 반영되었습니다!');
+        });
+
+        document.getElementById('btn-clear-roster').addEventListener('click', async () => {
+            if (db && currentUser) {
+                try {
+                    const promises = state.roster
+                        .filter(item => item.id)
+                        .map(item => deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'attendees', item.id)));
+                    await Promise.all(promises);
+                } catch (e) {}
+            }
+            state.roster = [];
+            state.knownIds.clear();
+            renderLiveRosterUI();
+            showToast('팀 배정 명단이 초기화되었습니다.');
+        });
+
+        // ==========================================
+        // 9. SPARKLES BACKGROUND CANVAS
+        // ==========================================
+        function initSparkles() {
+            const canvas = document.getElementById('sparkle-canvas');
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            const particles = Array.from({ length: 32 }, (_, i) => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                size: Math.random() * 10 + 9,
+                speedY: -(Math.random() * 0.45 + 0.2),
+                speedX: (Math.random() - 0.5) * 0.3,
+                opacity: Math.random() * 0.55 + 0.25,
+                symbol: i % 3 === 0 ? '✨' : (i % 3 === 1 ? '💖' : '⭐')
+            }));
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                particles.forEach(p => {
+                    ctx.save();
+                    ctx.globalAlpha = p.opacity;
+                    ctx.font = `${p.size}px sans-serif`;
+                    ctx.fillText(p.symbol, p.x, p.y);
+                    ctx.restore();
+
+                    p.y += p.speedY;
+                    p.x += p.speedX;
+
+                    if (p.y < -15) {
+                        p.y = height + 15;
+                        p.x = Math.random() * width;
+                    }
+                    if (p.x > width) p.x = 0;
+                    if (p.x < 0) p.x = width;
+                });
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        // Start App
+        window.addEventListener('DOMContentLoaded', () => {
+            loadEventSettings();
+            initFloatingPhotos();
+            initSparkles();
+            initCloudSync();
+        });
+    </script>
+</body>
+</html>
