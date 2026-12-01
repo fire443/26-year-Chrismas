@@ -19,6 +19,7 @@
       --team-a-bg: #eff6ff;
       --team-b: #dc2626;
       --team-b-bg: #fef2f2;
+      --naver-green: #03c75a;
       --text-dark: #1f2937;
       --text-muted: #6b7280;
     }
@@ -46,9 +47,68 @@
       min-height: 100vh;
       background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(10px);
-      padding: 24px 20px 48px;
+      padding: 24px 20px 56px;
       position: relative;
+      overflow: hidden;
       box-shadow: 0 10px 35px rgba(224, 62, 94, 0.14);
+    }
+
+    /* 떠다니는 예수님 + 말풍선 스티커 기믹 */
+    .floating-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 6;
+      overflow: hidden;
+    }
+
+    .mini-sticker {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.14));
+      opacity: 0.94;
+    }
+
+    .mini-sticker img {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2.5px solid #fff;
+      background: #fde68a;
+    }
+
+    .mini-bubble {
+      background: #fff;
+      color: var(--pink-dark);
+      border: 1.8px solid #ffb3c6;
+      border-radius: 12px;
+      padding: 2px 7px;
+      font-size: 10px;
+      font-weight: 900;
+      white-space: nowrap;
+      margin-bottom: -5px;
+      z-index: 2;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .st-1 { top: 54px; left: -6px; animation: floatLeft 3.4s ease-in-out infinite; }
+    .st-2 { top: 68px; right: -6px; animation: floatRight 3.8s ease-in-out infinite 0.5s; }
+    .st-3 { top: 43%; left: -8px; animation: floatLeft 4.1s ease-in-out infinite 1s; }
+    .st-4 { top: 46%; right: -8px; animation: floatRight 3.6s ease-in-out infinite 1.4s; }
+    .st-5 { bottom: 68px; left: -6px; animation: floatLeft 3.9s ease-in-out infinite 0.8s; }
+    .st-6 { bottom: 64px; right: -6px; animation: floatRight 3.5s ease-in-out infinite 1.8s; }
+
+    @keyframes floatLeft {
+      0%, 100% { transform: translate(0, 0) rotate(-6deg); }
+      50% { transform: translate(6px, -9px) rotate(4deg); }
+    }
+
+    @keyframes floatRight {
+      0%, 100% { transform: translate(0, 0) rotate(6deg); }
+      50% { transform: translate(-6px, -9px) rotate(-4deg); }
     }
 
     /* 상단 뱃지 바 */
@@ -57,6 +117,8 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 18px;
+      position: relative;
+      z-index: 2;
     }
 
     .badge {
@@ -82,10 +144,11 @@
       border: 1.5px solid #ffc2d1;
     }
 
-    /* 메인 비주얼 & 스티커 영역 */
+    /* 메인 비주얼 & 중앙 스티커 영역 */
     .hero-section {
       text-align: center;
       position: relative;
+      z-index: 2;
       margin-bottom: 22px;
     }
 
@@ -94,6 +157,12 @@
       width: 168px;
       height: 168px;
       margin: 6px auto 16px;
+      animation: heroBob 3.2s ease-in-out infinite;
+    }
+
+    @keyframes heroBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
     }
 
     .jesus-photo {
@@ -172,6 +241,8 @@
       border: 1.5px solid #ffe4ec;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
       margin-bottom: 18px;
+      position: relative;
+      z-index: 2;
     }
 
     .info-row {
@@ -214,12 +285,24 @@
       font-size: 15px;
       font-weight: 700;
       color: var(--text-dark);
-      line-height: 1.4;
+      line-height: 1.45;
+    }
+
+    .info-sub-note {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #b45309;
+      background: #fffbeb;
+      padding: 4px 8px;
+      border-radius: 8px;
     }
 
     /* 참석 / 도망가는 거절 버튼 영역 */
     .rsvp-zone {
       position: relative;
+      z-index: 3;
       min-height: 126px;
       display: flex;
       flex-direction: column;
@@ -269,6 +352,8 @@
       box-shadow: 0 8px 24px rgba(255, 92, 124, 0.15);
       margin-bottom: 20px;
       display: none;
+      position: relative;
+      z-index: 3;
     }
 
     .step-card.active {
@@ -336,7 +421,7 @@
       white-space: nowrap;
     }
 
-    /* 결과 & 설문 폼 연동 카드 */
+    /* 결과 & 네이버 폼 연동 카드 */
     .result-card {
       background: #fff;
       border-radius: 22px;
@@ -346,6 +431,8 @@
       margin-bottom: 20px;
       display: none;
       text-align: center;
+      position: relative;
+      z-index: 3;
     }
 
     .result-card.active {
@@ -359,7 +446,7 @@
       border-radius: 14px;
       font-size: 20px;
       font-weight: 900;
-      margin: 10px 0 14px;
+      margin: 10px 0 12px;
     }
 
     .team-a {
@@ -374,10 +461,22 @@
       border: 2px solid #fecaca;
     }
 
-    /* STEP 2 설문 폼 자동 취합 박스 */
+    .gift-exchange-notice {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 12px;
+      line-height: 1.45;
+      margin-top: 4px;
+    }
+
+    /* STEP 2 네이버 폼 자동 취합 박스 */
     .form-sync-box {
-      background: #f8fafc;
-      border: 1.5px solid #cbd5e1;
+      background: #f0fdf4;
+      border: 1.5px solid #bbf7d0;
       border-radius: 16px;
       padding: 16px;
       margin-top: 14px;
@@ -392,7 +491,7 @@
     }
 
     .form-sync-tag {
-      background: #10b981;
+      background: var(--naver-green);
       color: #fff;
       font-size: 11px;
       font-weight: 800;
@@ -402,12 +501,12 @@
 
     .summary-preview {
       background: #fff;
-      border: 1px solid #e2e8f0;
+      border: 1px solid #dcfce7;
       border-radius: 10px;
       padding: 10px 12px;
-      font-size: 13px;
-      font-weight: 700;
-      color: #334155;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #1e293b;
       margin: 10px 0 12px;
       line-height: 1.5;
     }
@@ -417,7 +516,7 @@
       padding: 14px;
       border: none;
       border-radius: 12px;
-      background: #059669;
+      background: var(--naver-green);
       color: #fff;
       font-size: 15px;
       font-weight: 800;
@@ -426,7 +525,11 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.28);
+      box-shadow: 0 4px 12px rgba(3, 199, 90, 0.28);
+    }
+
+    .btn-form-go:active {
+      transform: scale(0.98);
     }
 
     .btn-secondary-row {
@@ -453,6 +556,8 @@
       flex-direction: column;
       gap: 10px;
       margin-top: 12px;
+      position: relative;
+      z-index: 3;
     }
 
     .btn-kakao {
@@ -544,6 +649,34 @@
 </head>
 <body>
   <div class="app-container">
+    <!-- 떠다니는 예수님 & 말풍선 스티커 기믹 -->
+    <div class="floating-layer" aria-hidden="true">
+      <div class="mini-sticker st-1">
+        <span class="mini-bubble">올꺼지?</span>
+        <img src="./p33_jesusfilm_0514.jpg" alt="" />
+      </div>
+      <div class="mini-sticker st-2">
+        <span class="mini-bubble">올꺼지?</span>
+        <img src="./p33_jesusfilm_0514.jpg" alt="" />
+      </div>
+      <div class="mini-sticker st-3">
+        <span class="mini-bubble">꼭 와!</span>
+        <img src="./p33_jesusfilm_0514.jpg" alt="" />
+      </div>
+      <div class="mini-sticker st-4">
+        <span class="mini-bubble">올꺼지?</span>
+        <img src="./p33_jesusfilm_0514.jpg" alt="" />
+      </div>
+      <div class="mini-sticker st-5">
+        <span class="mini-bubble">올꺼지?</span>
+        <img src="./p33_jesusfilm_0514.jpg" alt="" />
+      </div>
+      <div class="mini-sticker st-6">
+        <span class="mini-bubble">올꺼지?</span>
+        <img src="./p33_jesusfilm_0514.jpg" alt="" />
+      </div>
+    </div>
+
     <!-- 상단 뱃지 -->
     <div class="top-bar">
       <span class="badge badge-dday" id="ddayBadge">D-24 🎂</span>
@@ -587,15 +720,16 @@
       <div class="info-row">
         <div class="info-icon">🎁</div>
         <div>
-          <div class="info-label">참가 조건</div>
+          <div class="info-label">참가 조건 및 선물 안내</div>
           <div class="info-value" id="dispGift">2만 원 이하 선물 (포장 필수)</div>
+          <div class="info-sub-note">✨ 준비해 오신 포장 선물은 파티 중 선물 교환식을 통해 서로 나눠 가져갑니다!</div>
         </div>
       </div>
       <div class="info-row">
         <div class="info-icon">👥</div>
         <div>
           <div class="info-label">대상 및 팀 배정 안내</div>
-          <div class="info-value" id="dispNotice">하늘비전교회 청년부 지체 누구나! 참석 후 이름을 입력하면 팀이 자동 배정됩니다.</div>
+          <div class="info-value" id="dispNotice">하늘비전교회 청년부 누구나! 참석 후 이름을 입력하면 팀이 자동 배정됩니다.</div>
         </div>
       </div>
     </div>
@@ -617,29 +751,32 @@
       </div>
     </div>
 
-    <!-- STEP 2: 팀 배정 결과 + 구글/네이버 폼 자동 취합 연동 -->
+    <!-- STEP 2: 팀 배정 결과 + 네이버 폼 자동 취합 연동 -->
     <div class="result-card" id="resultCard">
       <span class="step-badge">STEP 1 완료 · 팀 배정 결과</span>
-      <div style="font-size: 15px; font-weight: 700; color: #374151; margin-top: 4px;">
-        <span id="resMaskedName">홍*동</span> 지체님은
+      <div style="font-size: 16px; font-weight: 800; color: #374151; margin-top: 4px;">
+        <span id="resMaskedName">홍*동</span> 청년은
       </div>
       <div class="team-pill team-a" id="resTeamBadge">A팀 (임마누엘)</div>
-      <p style="font-size: 13px; color: #6b7280;">12월 25일 오후 2시, 2만 원 이하 포장 선물과 함께 만나요!</p>
+      <div class="gift-exchange-notice">
+        🎁 12월 25일 오후 2시, 2만 원 이하 포장 선물과 함께 만나요!<br />
+        포장해 오신 선물은 나중에 선물 교환식을 통해 서로 나눠 가져갑니다.
+      </div>
 
-      <!-- B안: 설문 폼 연동 엑셀 자동 취합 섹션 -->
+      <!-- B안: 네이버 폼 연동 엑셀 자동 취합 섹션 -->
       <div class="form-sync-box">
         <div class="form-sync-header">
           <span style="font-size: 14px; font-weight: 800; color: #0f172a;">STEP 2 · 최종 명단 등록 (필수)</span>
-          <span class="form-sync-tag">엑셀 자동 취합</span>
+          <span class="form-sync-tag">네이버 폼 연동</span>
         </div>
-        <p style="font-size: 12.5px; color: #475569; line-height: 1.45;">
-          운영진 인원 파악을 위해 아래 버튼을 눌러 <b>이름·참석 여부·팀 배정 결과</b>를 설문 폼에 최종 제출해 주세요!
+        <p style="font-size: 12.5px; color: #334155; line-height: 1.45;">
+          아래 버튼을 누르면 <b>이름·배정팀</b> 정보가 자동 복사되며 네이버 폼으로 이동합니다. 폼에서 제출을 완료해 주세요!
         </p>
         <div class="summary-preview" id="formSummaryText">
-          이름: 홍길동 / 참석여부: 참석 / 배정팀: A팀 (임마누엘)
+          이름: 홍길동 / 배정팀: A팀 (임마누엘)
         </div>
         <button class="btn-form-go" id="btnOpenForm">
-          📋 정보 자동 복사하고 설문 폼 제출하기 →
+          📋 정보 복사하고 네이버 폼 제출하기 →
         </button>
       </div>
 
@@ -653,7 +790,7 @@
     <div class="footer-actions">
       <button class="btn-kakao" id="btnShareInvite">💬 청년부 단톡방에 초대장 공유하기</button>
       <div style="text-align: center;">
-        <button class="admin-toggle" id="btnOpenAdmin">⚙️ 관리자 설정 (일정·설문 폼 URL 연동)</button>
+        <button class="admin-toggle" id="btnOpenAdmin">⚙️ 관리자 설정 (일정·네이버 폼·비밀번호)</button>
       </div>
     </div>
   </div>
@@ -661,9 +798,9 @@
   <!-- 관리자 설정 모달 -->
   <div class="modal-backdrop" id="adminModal">
     <div class="modal-box">
-      <h3>⚙️ 행사 및 설문 폼 연동 설정</h3>
+      <h3>⚙️ 행사 및 네이버 폼 연동 설정</h3>
       <p style="font-size: 12px; color: #6b7280; margin-bottom: 10px;">
-        구글 폼 또는 네이버 폼 링크를 저장한 뒤 <b>[설정 적용 및 공유 링크 복사]</b>를 누르면 모든 청년부원에게 동일한 설문 폼이 연결됩니다.
+        행사 정보, 네이버 폼 주소, 관리자 비밀번호를 수정할 수 있습니다.
       </p>
 
       <label class="field-label">부제목</label>
@@ -678,20 +815,20 @@
       <label class="field-label">참가 조건</label>
       <input type="text" id="cfgGift" class="modal-input" />
 
-      <label class="field-label">구글 폼 또는 네이버 폼 주소 (URL)</label>
+      <label class="field-label">연동 설문 폼 주소 (URL)</label>
       <input
         type="url"
         id="cfgFormUrl"
         class="modal-input"
-        placeholder="https://docs.google.com/forms/... 또는 https://naver.me/..."
+        placeholder="https://naver.me/Gy3WgLl6"
       />
 
-      <label class="field-label">[선택] 구글 폼 미리 채우기(Pre-fill) 샘플 링크</label>
+      <label class="field-label">🔒 관리자 비밀번호 변경</label>
       <input
-        type="url"
-        id="cfgPrefillUrl"
+        type="text"
+        id="cfgAdminPw"
         class="modal-input"
-        placeholder="구글 폼 '미리 채워진 링크' 붙여넣기 시 이름/참석/팀 자동 입력"
+        placeholder="새 비밀번호 입력 (기본: 1225)"
       />
 
       <div style="display: flex; gap: 8px; margin-top: 16px;">
@@ -704,24 +841,17 @@
   <div class="toast" id="toastMsg"></div>
 
   <script>
-    // =========================================================================
-    // [운영진 설정 영역] 구글 폼 또는 네이버 폼 주소를 아래에 직접 넣어두시면
-    // 별도 설정 없이 기본 주소(https://fire443.github.io/26-year-Chrismas/)만으로도
-    // 모든 참석자에게 설문 폼이 즉시 연결됩니다!
-    // =========================================================================
     const DEFAULT_CONFIG = {
       sub: "하늘비전교회 청년부 성탄 특별 모임",
       time: "2026년 12월 25일(금) 오후 2시",
       place: "하늘비전교회 지하예배실",
       gift: "2만 원 이하 선물 (포장 필수)",
-      notice: "하늘비전교회 청년부 지체 누구나! 참석 후 이름을 입력하면 팀이 자동 배정됩니다.",
-      // 아래 따옴표("") 안에 만드신 구글 폼 또는 네이버 폼 주소를 붙여넣으세요!
-      formUrl: "",
-      // (선택) 구글 폼 [미리 채워진 링크]를 넣으면 이름/참석여부/팀이 폼에 자동 입력됩니다.
-      prefillUrl: ""
+      notice: "하늘비전교회 청년부 누구나! 참석 후 이름을 입력하면 팀이 자동 배정됩니다.",
+      formUrl: "https://naver.me/Gy3WgLl6",
+      adminPw: "1225"
     };
 
-    const STORAGE_KEY = "hbc_xmas_2026_v2";
+    const STORAGE_KEY = "hbc_xmas_2026_v4";
     const USER_STATE_KEY = "hbc_xmas_2026_user";
 
     function getActiveConfig() {
@@ -734,7 +864,7 @@
         gift: params.get("g") || saved.gift || DEFAULT_CONFIG.gift,
         notice: params.get("n") || saved.notice || DEFAULT_CONFIG.notice,
         formUrl: params.get("form") || saved.formUrl || DEFAULT_CONFIG.formUrl,
-        prefillUrl: params.get("prefill") || saved.prefillUrl || DEFAULT_CONFIG.prefillUrl
+        adminPw: saved.adminPw || DEFAULT_CONFIG.adminPw
       };
     }
 
@@ -821,7 +951,7 @@
       badge.className = "team-pill " + (userState.teamCode === "A" ? "team-a" : "team-b");
 
       document.getElementById("formSummaryText").textContent =
-        `이름: ${userState.name} / 참석여부: 참석 / 배정팀: ${userState.team}`;
+        `이름: ${userState.name} / 배정팀: ${userState.team}`;
     }
 
     document.getElementById("btnAssignTeam").addEventListener("click", () => {
@@ -835,7 +965,6 @@
       const isTeamA = Math.random() < 0.5;
       const userState = {
         name: rawName,
-        status: "참석",
         teamCode: isTeamA ? "A" : "B",
         team: isTeamA ? "A팀 (임마누엘)" : "B팀 (할렐루야)",
         assignedAt: new Date().toISOString()
@@ -846,57 +975,33 @@
       showToast(`🎉 ${userState.team}에 배정되었습니다!`);
     });
 
-    // 구글 폼 / 네이버 폼 URL 빌드 (Pre-fill 지원)
-    function buildTargetFormUrl(userState) {
-      if (config.prefillUrl) {
-        try {
-          const url = new URL(config.prefillUrl);
-          const entries = [];
-          url.searchParams.forEach((val, key) => {
-            if (key.startsWith("entry.")) entries.push(key);
-          });
-          // 미리 채워진 링크의 entry 순서(1: 이름, 2: 참석여부, 3: 배정팀)에 맞춰 자동 치환
-          if (entries[0]) url.searchParams.set(entries[0], userState.name);
-          if (entries[1]) url.searchParams.set(entries[1], userState.status);
-          if (entries[2]) url.searchParams.set(entries[2], userState.team);
-          return url.toString();
-        } catch (err) {
-          return config.prefillUrl;
-        }
-      }
-      return config.formUrl;
-    }
-
-    // STEP 2: 설문 폼 열기 + 자동 복사
-    document.getElementById("btnOpenForm").addEventListener("click", async () => {
+    // STEP 2: 정보 클립보드 복사 후 네이버 폼 즉시 열기
+    document.getElementById("btnOpenForm").addEventListener("click", () => {
       const userState = JSON.parse(localStorage.getItem(USER_STATE_KEY) || "null");
       if (!userState) return;
 
-      const copyText = `이름: ${userState.name} / 참석여부: ${userState.status} / 배정팀: ${userState.team}`;
-      try {
-        await navigator.clipboard.writeText(copyText);
-      } catch (e) {}
-
-      const targetUrl = buildTargetFormUrl(userState);
-      if (!targetUrl) {
-        showToast("📋 정보가 복사되었습니다! (관리자 설정에서 설문 폼 링크를 등록해 주세요)");
-        return;
+      const copyText = `이름: ${userState.name} / 배정팀: ${userState.team}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(copyText).catch(() => {});
       }
 
-      showToast("📋 이름·팀 정보가 복사되었습니다! 설문 폼으로 이동합니다.");
-      setTimeout(() => {
-        window.open(targetUrl, "_blank");
-      }, 350);
+      const targetUrl = config.formUrl || DEFAULT_CONFIG.formUrl;
+      showToast("📋 이름·배정팀 정보가 복사되었습니다! 네이버 폼으로 이동합니다.");
+
+      const newWin = window.open(targetUrl, "_blank");
+      if (!newWin || newWin.closed || typeof newWin.closed === "undefined") {
+        window.location.href = targetUrl;
+      }
     });
 
     // 결과 복사
     document.getElementById("btnCopyResult").addEventListener("click", async () => {
       const userState = JSON.parse(localStorage.getItem(USER_STATE_KEY) || "null");
       if (!userState) return;
-      const text = `[2026 예수님 생일 기념 청년부 파티 참석]\n- 이름: ${userState.name}\n- 참석 여부: 참석\n- 배정 팀: ${userState.team}`;
+      const text = `[2026 예수님 생일 기념 청년부 파티]\n- 이름: ${userState.name}\n- 배정 팀: ${userState.team}`;
       try {
         await navigator.clipboard.writeText(text);
-        showToast("📋 참석 및 팀 배정 결과가 복사되었습니다!");
+        showToast("📋 이름 및 팀 배정 결과가 복사되었습니다!");
       } catch (e) {
         showToast("복사에 실패했습니다. 화면을 캡처해 주세요!");
       }
@@ -913,7 +1018,7 @@
 
     // 초대장 공유
     document.getElementById("btnShareInvite").addEventListener("click", async () => {
-      const shareUrl = window.location.href;
+      const shareUrl = window.location.origin + window.location.pathname;
       const shareData = {
         title: "🎄 2026 예수님 생일 기념 청년부 파티",
         text: `${config.sub}\n📅 일시: ${config.time}\n⛪ 장소: ${config.place}\n아래 링크에서 참석 누르고 내 팀을 확인하세요!`,
@@ -937,8 +1042,9 @@
 
     // 관리자 설정 모달
     document.getElementById("btnOpenAdmin").addEventListener("click", () => {
-      const pw = prompt("관리자 비밀번호를 입력하세요 (기본: 1225)");
-      if (pw !== "1225") {
+      const currentPw = config.adminPw || DEFAULT_CONFIG.adminPw;
+      const pw = prompt("관리자 비밀번호를 입력하세요");
+      if (pw !== currentPw) {
         if (pw !== null) showToast("비밀번호가 일치하지 않습니다.");
         return;
       }
@@ -947,7 +1053,7 @@
       document.getElementById("cfgPlace").value = config.place;
       document.getElementById("cfgGift").value = config.gift;
       document.getElementById("cfgFormUrl").value = config.formUrl;
-      document.getElementById("cfgPrefillUrl").value = config.prefillUrl;
+      document.getElementById("cfgAdminPw").value = currentPw;
       document.getElementById("adminModal").classList.add("active");
     });
 
@@ -956,14 +1062,15 @@
     });
 
     document.getElementById("btnSaveAdmin").addEventListener("click", async () => {
+      const nextPw = document.getElementById("cfgAdminPw").value.trim() || config.adminPw || DEFAULT_CONFIG.adminPw;
       const newCfg = {
         sub: document.getElementById("cfgSub").value.trim() || DEFAULT_CONFIG.sub,
         time: document.getElementById("cfgTime").value.trim() || DEFAULT_CONFIG.time,
         place: document.getElementById("cfgPlace").value.trim() || DEFAULT_CONFIG.place,
         gift: document.getElementById("cfgGift").value.trim() || DEFAULT_CONFIG.gift,
         notice: config.notice,
-        formUrl: document.getElementById("cfgFormUrl").value.trim(),
-        prefillUrl: document.getElementById("cfgPrefillUrl").value.trim()
+        formUrl: document.getElementById("cfgFormUrl").value.trim() || DEFAULT_CONFIG.formUrl,
+        adminPw: nextPw
       };
 
       localStorage.setItem(STORAGE_KEY, JSON.stringify(newCfg));
@@ -975,12 +1082,11 @@
       if (newCfg.time !== DEFAULT_CONFIG.time) shareUrl.searchParams.set("t", newCfg.time);
       if (newCfg.place !== DEFAULT_CONFIG.place) shareUrl.searchParams.set("p", newCfg.place);
       if (newCfg.gift !== DEFAULT_CONFIG.gift) shareUrl.searchParams.set("g", newCfg.gift);
-      if (newCfg.formUrl) shareUrl.searchParams.set("form", newCfg.formUrl);
-      if (newCfg.prefillUrl) shareUrl.searchParams.set("prefill", newCfg.prefillUrl);
+      if (newCfg.formUrl !== DEFAULT_CONFIG.formUrl) shareUrl.searchParams.set("form", newCfg.formUrl);
 
       try {
         await navigator.clipboard.writeText(shareUrl.toString());
-        showToast("✅ 저장 완료! 설문 폼이 연동된 공유 링크가 복사되었습니다.");
+        showToast("✅ 저장 완료! (비밀번호 및 설정이 반영되었습니다)");
       } catch (e) {
         showToast("✅ 설정이 저장되었습니다.");
       }
