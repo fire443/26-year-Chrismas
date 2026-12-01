@@ -299,16 +299,73 @@
       border-radius: 8px;
     }
 
-    /* 참석 / 도망가는 거절 버튼 영역 */
-    .rsvp-zone {
-      position: relative;
-      z-index: 3;
-      min-height: 126px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
+    /* 이름 입력 + 참석 / 도망가는 불참 버튼 카드 */
+    .rsvp-card {
+      background: #fff;
+      border-radius: 22px;
+      padding: 20px 18px 14px;
+      border: 2px solid var(--pink-main);
+      box-shadow: 0 8px 24px rgba(255, 92, 124, 0.14);
       margin-bottom: 20px;
+      position: relative;
+      z-index: 4;
+    }
+
+    .step-badge {
+      display: inline-block;
+      background: var(--pink-soft);
+      color: var(--pink-dark);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+
+    .rsvp-title {
+      font-size: 18px;
+      font-weight: 900;
+      color: #111827;
+      margin-bottom: 4px;
+    }
+
+    .rsvp-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .name-input-wrap {
+      margin-bottom: 12px;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 14px 15px;
+      border-radius: 14px;
+      border: 2px solid #e5e7eb;
+      font-size: 15px;
+      font-weight: 700;
+      outline: none;
+      background: #fafafa;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .text-input:focus {
+      border-color: var(--pink-main);
+      background: #fff;
+    }
+
+    .text-input.shake {
+      animation: inputShake 0.35s ease;
+      border-color: #ef4444;
+    }
+
+    @keyframes inputShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
     }
 
     .btn-primary {
@@ -329,96 +386,38 @@
       transform: scale(0.98);
     }
 
+    /* 불참 버튼 도망가기 전용 놀이터 영역 */
+    .dodge-arena {
+      position: relative;
+      width: 100%;
+      height: 88px;
+      margin-top: 8px;
+      overflow: hidden;
+    }
+
     .btn-dodge {
-      padding: 11px 20px;
+      position: absolute;
+      left: 50%;
+      top: 14px;
+      transform: translateX(-50%);
+      padding: 11px 18px;
       border-radius: 12px;
       border: 1.5px solid #d1d5db;
       background: #f9fafb;
       color: #6b7280;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
-      transition: all 0.18s ease;
-      position: relative;
+      white-space: nowrap;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
+      transition: left 0.16s cubic-bezier(0.22, 1, 0.36, 1), top 0.16s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 10;
-    }
-
-    /* 이름 입력 카드 */
-    .step-card {
-      background: #fff;
-      border-radius: 20px;
-      padding: 20px;
-      border: 2px solid var(--pink-main);
-      box-shadow: 0 8px 24px rgba(255, 92, 124, 0.15);
-      margin-bottom: 20px;
-      display: none;
-      position: relative;
-      z-index: 3;
-    }
-
-    .step-card.active {
-      display: block;
-      animation: fadeUp 0.3s ease;
+      user-select: none;
     }
 
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
-    }
-
-    .step-badge {
-      display: inline-block;
-      background: var(--pink-soft);
-      color: var(--pink-dark);
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 8px;
-      margin-bottom: 8px;
-    }
-
-    .step-title {
-      font-size: 18px;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .step-sub {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-      line-height: 1.45;
-    }
-
-    .input-group {
-      display: flex;
-      gap: 8px;
-    }
-
-    .text-input {
-      flex: 1;
-      padding: 13px 14px;
-      border-radius: 12px;
-      border: 1.5px solid #d1d5db;
-      font-size: 15px;
-      font-weight: 600;
-      outline: none;
-    }
-
-    .text-input:focus {
-      border-color: var(--pink-main);
-    }
-
-    .btn-submit-name {
-      padding: 0 18px;
-      border: none;
-      border-radius: 12px;
-      background: #111827;
-      color: #fff;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
     }
 
     /* 결과 & 네이버 폼 연동 카드 */
@@ -729,25 +728,32 @@
         <div class="info-icon">👥</div>
         <div>
           <div class="info-label">대상 및 팀 배정 안내</div>
-          <div class="info-value" id="dispNotice">하늘비전교회 청년부 누구나! 참석 후 이름을 입력하면 팀이 자동 배정됩니다.</div>
+          <div class="info-value" id="dispNotice">하늘비전교회 청년부 누구나! 이름을 입력하고 참석을 누르면 팀이 자동 배정됩니다.</div>
         </div>
       </div>
     </div>
 
-    <!-- 참석 / 도망가는 거절 버튼 -->
-    <div class="rsvp-zone" id="rsvpZone">
-      <button class="btn-primary" id="btnAttend">참석할게요! 🎉</button>
-      <button class="btn-dodge" id="btnDecline">못 갈 것 같아요 😢</button>
-    </div>
+    <!-- STEP 1: 이름 입력 + 참석 버튼 + 도망가는 불참 버튼 -->
+    <div class="rsvp-card" id="rsvpCard">
+      <span class="step-badge">STEP 1 · 참석 신청 및 팀 자동 배정</span>
+      <div class="rsvp-title">이름을 입력하고 참석해 주세요!</div>
+      <p class="rsvp-sub">이름 입력 후 참석을 누르면 <b>A팀(임마누엘)</b> 또는 <b>B팀(할렐루야)</b>이 자동 배정됩니다.</p>
 
-    <!-- STEP 1: 이름 입력 및 팀 배정 -->
-    <div class="step-card" id="stepNameCard">
-      <span class="step-badge">STEP 1 · 팀 자동 배정</span>
-      <div class="step-title">이름을 입력해 주세요!</div>
-      <p class="step-sub">입력 즉시 <b>A팀(임마누엘)</b> 또는 <b>B팀(할렐루야)</b>이 무작위로 배정됩니다.</p>
-      <div class="input-group">
-        <input type="text" id="inputUserName" class="text-input" placeholder="예: 홍길동" maxlength="12" />
-        <button class="btn-submit-name" id="btnAssignTeam">팀 확인</button>
+      <div class="name-input-wrap">
+        <input
+          type="text"
+          id="inputUserName"
+          class="text-input"
+          placeholder="이름을 입력하세요 (예: 홍길동)"
+          maxlength="12"
+        />
+      </div>
+
+      <button class="btn-primary" id="btnAttend">참석할게요! 🎉</button>
+
+      <!-- 불참 버튼 도망가는 영역 -->
+      <div class="dodge-arena" id="dodgeArena">
+        <button type="button" class="btn-dodge" id="btnDecline">못 갈 것 같아요 😢</button>
       </div>
     </div>
 
@@ -846,12 +852,12 @@
       time: "2026년 12월 25일(금) 오후 2시",
       place: "하늘비전교회 지하예배실",
       gift: "2만 원 이하 선물 (포장 필수)",
-      notice: "하늘비전교회 청년부 누구나! 참석 후 이름을 입력하면 팀이 자동 배정됩니다.",
+      notice: "하늘비전교회 청년부 누구나! 이름을 입력하고 참석을 누르면 팀이 자동 배정됩니다.",
       formUrl: "https://naver.me/Gy3WgLl6",
       adminPw: "1225"
     };
 
-    const STORAGE_KEY = "hbc_xmas_2026_v4";
+    const STORAGE_KEY = "hbc_xmas_2026_v5";
     const USER_STATE_KEY = "hbc_xmas_2026_user";
 
     function getActiveConfig() {
@@ -905,43 +911,55 @@
       return trimmed[0] + "*".repeat(trimmed.length - 2) + trimmed[trimmed.length - 1];
     }
 
-    // 도망가는 거절 버튼
+    // 불참 버튼 도망가기 기믹 (PC 마우스 + 모바일 터치 모두 대응)
     const dodgeMessages = [
       "어딜 도망가! 👀",
       "예수님 생일인데 진짜?! 🎂",
       "지하예배실로 와요~ ✨",
-      "거절 버튼 고장났어요 😜",
-      "선물 교환식 꿀잼인데! 🎁"
+      "불참 버튼 고장났어요 😜",
+      "선물 교환식 꿀잼인데! 🎁",
+      "못 눌러요~ 참석 눌러요! 🎉"
     ];
     let dodgeCount = 0;
+    let lastX = null;
+    let lastY = null;
+    const dodgeArena = document.getElementById("dodgeArena");
     const btnDecline = document.getElementById("btnDecline");
 
     function moveDeclineButton(e) {
       if (e) e.preventDefault();
-      const maxX = 110;
-      const maxY = 55;
-      const randX = Math.floor(Math.random() * (maxX * 2 + 1)) - maxX;
-      const randY = Math.floor(Math.random() * (maxY * 2 + 1)) - maxY;
-      btnDecline.style.transform = `translate(${randX}px, ${randY}px)`;
+
       btnDecline.textContent = dodgeMessages[dodgeCount % dodgeMessages.length];
       dodgeCount++;
+
+      const maxX = Math.max(0, dodgeArena.clientWidth - btnDecline.offsetWidth);
+      const maxY = Math.max(0, dodgeArena.clientHeight - btnDecline.offsetHeight);
+
+      let nextX = Math.floor(Math.random() * (maxX + 1));
+      let nextY = Math.floor(Math.random() * (maxY + 1));
+
+      if (lastX !== null && Math.abs(nextX - lastX) < 60 && maxX > 80) {
+        nextX = lastX > maxX / 2 ? Math.floor(Math.random() * (maxX * 0.4)) : Math.floor(maxX * 0.6 + Math.random() * (maxX * 0.4));
+      }
+      if (lastY !== null && Math.abs(nextY - lastY) < 20 && maxY > 25) {
+        nextY = lastY > maxY / 2 ? 4 : maxY - 4;
+      }
+
+      lastX = nextX;
+      lastY = nextY;
+
+      btnDecline.style.transform = "none";
+      btnDecline.style.left = `${nextX}px`;
+      btnDecline.style.top = `${nextY}px`;
     }
 
     btnDecline.addEventListener("mouseenter", moveDeclineButton);
     btnDecline.addEventListener("touchstart", moveDeclineButton, { passive: false });
+    btnDecline.addEventListener("pointerdown", moveDeclineButton);
     btnDecline.addEventListener("click", moveDeclineButton);
 
-    // 참석하기 클릭 -> STEP 1 열기
-    document.getElementById("btnAttend").addEventListener("click", () => {
-      document.getElementById("rsvpZone").style.display = "none";
-      document.getElementById("stepNameCard").classList.add("active");
-      document.getElementById("inputUserName").focus();
-    });
-
-    // 팀 배정 및 결과 표시
-    function showAssignedResult(userState) {
-      document.getElementById("rsvpZone").style.display = "none";
-      document.getElementById("stepNameCard").classList.remove("active");
+    // 팀 배정 결과 카드 렌더링 (이름 입력 칸과 참석/불참 버튼은 그대로 유지)
+    function showAssignedResult(userState, shouldScroll = false) {
       const resultCard = document.getElementById("resultCard");
       resultCard.classList.add("active");
 
@@ -952,13 +970,23 @@
 
       document.getElementById("formSummaryText").textContent =
         `이름: ${userState.name} / 배정팀: ${userState.team}`;
+
+      if (shouldScroll) {
+        resultCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
     }
 
-    document.getElementById("btnAssignTeam").addEventListener("click", () => {
-      const rawName = document.getElementById("inputUserName").value.trim();
+    // 이름 입력 후 참석 버튼 클릭 시 즉시 팀 자동 배정
+    function handleAttendAndAssign() {
+      const inputEl = document.getElementById("inputUserName");
+      const rawName = inputEl.value.trim();
+
       if (!rawName) {
+        inputEl.classList.remove("shake");
+        void inputEl.offsetWidth;
+        inputEl.classList.add("shake");
+        inputEl.focus();
         showToast("이름을 먼저 입력해 주세요! 😊");
-        document.getElementById("inputUserName").focus();
         return;
       }
 
@@ -971,8 +999,16 @@
       };
 
       localStorage.setItem(USER_STATE_KEY, JSON.stringify(userState));
-      showAssignedResult(userState);
-      showToast(`🎉 ${userState.team}에 배정되었습니다!`);
+      showAssignedResult(userState, true);
+      showToast(`🎉 ${userState.team}에 자동 배정되었습니다!`);
+    }
+
+    document.getElementById("btnAttend").addEventListener("click", handleAttendAndAssign);
+    document.getElementById("inputUserName").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        handleAttendAndAssign();
+      }
     });
 
     // STEP 2: 정보 클립보드 복사 후 네이버 폼 즉시 열기
@@ -1007,13 +1043,14 @@
       }
     });
 
-    // 다시 입력
+    // 이름 다시 입력
     document.getElementById("btnResetRsvp").addEventListener("click", () => {
       localStorage.removeItem(USER_STATE_KEY);
       document.getElementById("resultCard").classList.remove("active");
-      document.getElementById("stepNameCard").classList.add("active");
-      document.getElementById("inputUserName").value = "";
-      document.getElementById("inputUserName").focus();
+      const inputEl = document.getElementById("inputUserName");
+      inputEl.value = "";
+      inputEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      inputEl.focus();
     });
 
     // 초대장 공유
@@ -1021,7 +1058,7 @@
       const shareUrl = window.location.origin + window.location.pathname;
       const shareData = {
         title: "🎄 2026 예수님 생일 기념 청년부 파티",
-        text: `${config.sub}\n📅 일시: ${config.time}\n⛪ 장소: ${config.place}\n아래 링크에서 참석 누르고 내 팀을 확인하세요!`,
+        text: `${config.sub}\n📅 일시: ${config.time}\n⛪ 장소: ${config.place}\n아래 링크에서 이름을 입력하고 내 팀을 확인하세요!`,
         url: shareUrl
       };
 
@@ -1098,7 +1135,8 @@
     renderConfig();
     const prevUser = JSON.parse(localStorage.getItem(USER_STATE_KEY) || "null");
     if (prevUser && prevUser.name) {
-      showAssignedResult(prevUser);
+      document.getElementById("inputUserName").value = prevUser.name;
+      showAssignedResult(prevUser, false);
     }
   </script>
 </body>
